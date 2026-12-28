@@ -20,6 +20,12 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: login into docker
+        uses: docker/login-action@v3
+        with:
+            username: ${{ secrets.DOCKERHUB_USERNAME }}
+            password: ${{ secrets.DOCKERHUB_TOKEN }} 
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -32,5 +38,6 @@ jobs:
 
       - name: Run Python Application
         run: python app.py
+
       - name: run automated test
         run: pytest -v
