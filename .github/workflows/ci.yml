@@ -48,4 +48,13 @@ jobs:
         run: python app.py
 
       - name: run automated test
-        run: pytest -v
+        run: |
+          mkdir -p test-report
+          pytest -v --junitxml=test-report/report.xml
+
+      - name: upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-results
+          path:  test-report/
