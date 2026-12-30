@@ -20,6 +20,11 @@ jobs:
   security:
     runs-on: ubuntu-latest
 
+    env:
+      APP_NAME: github-actions-practice
+      APP_ENV: production
+
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
