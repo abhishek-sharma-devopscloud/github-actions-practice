@@ -27,4 +27,4 @@ jobs:
       - name: Run Semgrep SAST
         run: |
           python -m pip install semgrep
-          semgrep scan --config auto .
+          semgrep scan --config auto --error .
